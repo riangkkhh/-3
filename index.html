@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>כשר יוטיוב</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: #ffffff;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(to right, #dc2626, white);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.15);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+            border: 2px solid transparent;
+        }
+
+        .btn:hover {
+            background: #b91c1c;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #dc2626;
+            border: 2px solid #dc2626;
+        }
+
+        .btn-secondary:hover {
+            background: #fef2f2;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+        }
+
+        .section-header {
+            background-image:
+                radial-gradient(circle at 10% 20%, #dc2626 80px, transparent 0),
+                radial-gradient(circle at 40% 80%, #ffffff 20px, transparent 0),
+                radial-gradient(circle at 70% 30%, #dc2626 15px, transparent 0),
+                radial-gradient(circle at 90% 60%, #ffffff 25px, transparent 0),
+                radial-gradient(circle at 30% 50%, #dc2626 8px, transparent 0);
+            background-size: 100% 100%;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 20px;
+        }
+
+        .section-header h2 {
+            color: #780808;
+            font-size: 1.5em;
+            font-weight: 600;
+        }
+
+        .section-content {
+            padding: 20px;
+        }
+
+        .video-grid,
+        .channel-grid,
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .video-card,
+        .channel-card,
+        .category-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 16px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .video-card:hover,
+        .channel-card:hover,
+        .category-card:hover {
+            border-color: #dc2626;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            margin: 0 auto 16px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #6b7280;
+            overflow: hidden;
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-card h4,
+        .channel-card h3,
+        .category-card h3 {
+            color: #1f2937;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .video-card p,
+        .channel-card p,
+        .category-card p {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .video-link {
+            color: #dc2626;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .video-link:hover {
+            text-decoration: underline;
+        }
+
+        .stats {
+            color: #9ca3af;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .form-container {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #374151;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #dc2626;
+        }
+
+        .admin-panel {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 30px;
+        }
+
+        .admin-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+        }
+
+        .admin-section h3 {
+            color: #1f2937;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .pending-video {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .admin-shield {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #dc2626;
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+        }
+
+        .admin-shield:hover {
+            background: #b91c1c;
+            transform: scale(1.05);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .back-btn {
+            margin-bottom: 20px;
+        }
+
+        .video-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            background: white;
+        }
+
+        .video-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-success {
+            background: #10b981;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-approved {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .latest-videos {
+            margin-bottom: 30px;
+        }
+
+        .new-channels {
+            margin-bottom: 30px;
+        }
+
+        .categories-section {
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .video-grid,
+            .channel-grid,
+            .categories {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                gap: 15px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- דף הבית -->
+        <div id="homePage">
+            <div class="header">
+                <img src="img/תמונה3.png" alt="לוגו האתר" style="width: 250px; height: auto;">
+                <p>כל סרטוני היוטיוב הפתוחים בנטפרי!</p>
+                <div class="nav-buttons">
+                    <button class="btn" onclick="showPage('addVideoPage')">הוסף סרטון</button>
+                </div>
+            </div>
+
+
+
+            <!-- סרטונים חדשים -->
+            <div class="section latest-videos">
+                <div class="section-header">
+                    <h2>הסרטונים הכי חדשים</h2>
+                </div>
+                <div class="section-content">
+                    <div class="video-grid" id="latestVideos">
+                        <!-- יוכנס דינמית -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ערוצים חדשים -->
+            <div class="section new-channels">
+                <div class="section-header">
+                    <h2>ערוצים חדשים</h2>
+                </div>
+                <div class="section-content">
+                    <div class="channel-grid" id="newChannels">
+                        <!-- יוכנס דינמית -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- קטגוריות -->
+            <div class="section categories-section">
+                <div class="section-header">
+                    <h2>קטגוריות תוכן</h2>
+                </div>
+                <div class="section-content">
+                    <div class="categories" id="categoriesContainer">
+                        <!-- יוכנס דינמית -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- דף קטגוריה -->
+        <div id="categoryPage" class="hidden">
+            <button class="btn btn-secondary back-btn" onclick="showPage('homePage')">חזרה לדף הבית</button>
+            <div class="header">
+                <h1 id="categoryTitle"></h1>
+            </div>
+            <div class="section">
+                <div class="section-content">
+                    <div class="channel-grid" id="channelsContainer">
+                        <!-- יוכנס דינמית -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- דף ערוץ -->
+        <div id="channelPage" class="hidden">
+            <button class="btn btn-secondary back-btn" onclick="goBackToCategory()">חזרה לקטגוריה</button>
+            <div class="header">
+                <h1 id="channelTitle"></h1>
+            </div>
+            <div class="section">
+                <div class="section-content">
+                    <div class="video-grid" id="channelVideos">
+                        <!-- יוכנס דינמית -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- דף הוספת סרטון -->
+        <div id="addVideoPage" class="hidden">
+            <button class="btn btn-secondary back-btn" onclick="showPage('homePage')">חזרה לדף הבית</button>
+            <div class="form-container">
+                <h2>הוסף תוכן חדש</h2>
+                <form id="addVideoForm">
+                    <div class="form-group">
+                        <label for="videoUrl">קישור לסרטון ביוטיוב:</label>
+                        <input type="url" id="videoUrl" required placeholder="https://www.youtube.com/watch?v=...">
+                    </div>
+                    <div class="form-group">
+                        <label for="videoCategory">קטגוריה:</label>
+                        <select id="videoCategory" required>
+                            <option value="">בחר קטגוריה</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="videoChannel">ערוץ:</label>
+                        <select id="videoChannel" required>
+                            <option value="">בחר ערוץ</option>
+                            <option value="new_channel">ערוץ חדש</option>
+                        </select>
+                    </div>
+                    <div class="form-group hidden" id="newChannelGroup">
+                        <label for="newChannelName">שם הערוץ החדש:</label>
+                        <input type="text" id="newChannelName" placeholder="שם הערוץ">
+                    </div>
+                    <button type="submit" class="btn">שלח לאישור</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ממשק ניהול -->
+        <div id="adminPage" class="hidden">
+            <button class="btn btn-secondary back-btn" onclick="showPage('homePage')">חזרה לדף הבית</button>
+            <div class="admin-panel">
+                <h2>ממשק ניהול</h2>
+
+                <!-- אישור סרטונים ממתינים -->
+                <div class="admin-section">
+                    <h3>תוכן ממתין לאישור</h3>
+                    <div id="pendingVideos">
+                        <!-- יוכנס דינמית -->
+                    </div>
+                </div>
+
+                <!-- ניהול קטגוריות -->
+                <div class="admin-section">
+                    <h3>ניהול קטגוריות</h3>
+                    <div class="form-group">
+                        <input type="text" id="newCategoryName" placeholder="שם קטגוריה חדשה">
+                        <button class="btn btn-small" onclick="addCategory()">הוסף קטגוריה</button>
+                    </div>
+                    <div id="categoriesList"></div>
+                </div>
+
+                <!-- ניהול ערוצים -->
+                <div class="admin-section">
+                    <h3>ניהול ערוצים</h3>
+                    <div class="form-group">
+                        <input type="text" id="newChannelNameAdmin" placeholder="שם ערוץ חדש">
+                        <select id="channelCategoryAdmin">
+                            <option value="">בחר קטגוריה</option>
+                        </select>
+                        <button class="btn btn-small" onclick="addChannel()">הוסף ערוץ</button>
+                    </div>
+                    <div id="channelsList"></div>
+                </div>
+
+                <!-- ניהול סרטונים -->
+                <div class="admin-section">
+                    <h3>ניהול תוכן</h3>
+                    <div id="allVideosList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- כפתור הכניסה לניהול -->
+    <button class="admin-shield" onclick="showAdminLogin()" title="ניהול">⚡</button>
+
+    <script>
+        // נתונים גלובליים
+        let data = {
+            categories: [
+                { id: 1, name: 'תוכן דתי', description: 'שיעורים ותוכן דתי' },
+                { id: 2, name: 'חדשות ואקטואליה', description: 'עדכונים וחדשות' },
+                { id: 3, name: 'חינוך וילדים', description: 'תוכן חינוכי למשפחה' },
+                { id: 4, name: 'בידור כשר', description: 'בידור הולם לכל המשפחה' }
+            ],
+            channels: [
+                { id: 1, name: 'ערוץ התורה', categoryId: 1, profileImage: 'https://via.placeholder.com/60x60/dc2626/ffffff?text=ת', isNew: false, dateAdded: new Date('2024-01-01') },
+                { id: 2, name: 'חדשות כשרות', categoryId: 2, profileImage: 'https://via.placeholder.com/60x60/dc2626/ffffff?text=ח', isNew: false, dateAdded: new Date('2024-01-01') },
+                { id: 3, name: 'ילדים ומשפחה', categoryId: 3, profileImage: 'https://via.placeholder.com/60x60/dc2626/ffffff?text=י', isNew: true, dateAdded: new Date('2024-01-20') },
+                { id: 4, name: 'בידור נקי', categoryId: 4, profileImage: 'https://via.placeholder.com/60x60/dc2626/ffffff?text=ב', isNew: true, dateAdded: new Date('2024-01-18') }
+            ],
+            videos: [
+                {
+                    id: 1,
+                    title: 'שיעור בהלכה - פרק א',
+                    url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+                    channelId: 1,
+                    categoryId: 1,
+                    description: 'שיעור מקיף בהלכה',
+                    status: 'approved',
+                    dateAdded: new Date('2024-01-22'),
+                    thumbnail: 'https://via.placeholder.com/60x60/dc2626/ffffff?text=ש'
+                },
+                {
+                    id: 2,
+                    title: 'עדכון חדשות השבוע',
+                    url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+                    channelId: 2,
+                    categoryId: 2,
+                    description: 'סיכום השבוע בחדשות',
+                    status: 'approved',
+                    dateAdded: new Date('2024-01-21'),
+                    thumbnail: 'https://via.placeholder.com/60x60/dc2626/ffffff?text=ח'
+                },
+                {
+                    id: 3,
+                    title: 'סיפור לילדים - המלך הטוב',
+                    url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+                    channelId: 3,
+                    categoryId: 3,
+                    description: 'סיפור מרגש לילדים',
+                    status: 'approved',
+                    dateAdded: new Date('2024-01-20'),
+                    thumbnail: 'https://via.placeholder.com/60x60/dc2626/ffffff?text=ס'
+                },
+                {
+                    id: 4,
+                    title: 'קומדיה נקייה - מופע מיוחד',
+                    url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+                    channelId: 4,
+                    categoryId: 4,
+                    description: 'מופע קומדיה בידור טהור',
+                    status: 'approved',
+                    dateAdded: new Date('2024-01-19'),
+                    thumbnail: 'https://via.placeholder.com/60x60/dc2626/ffffff?text=ק'
+                },
+                {
+                    id: 5,
+                    title: 'שיחת חיזוק יומית',
+                    url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+                    channelId: 1,
+                    categoryId: 1,
+                    description: 'דברי חיזוק והתעוררות',
+                    status: 'approved',
+                    dateAdded: new Date('2024-01-18'),
+                    thumbnail: 'https://via.placeholder.com/60x60/dc2626/ffffff?text=ח'
+                },
+                {
+                    id: 6,
+                    title: 'משחקים לילדים בבית',
+                    url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+                    channelId: 3,
+                    categoryId: 3,
+                    description: 'רעיונות למשחקים ביתיים',
+                    status: 'approved',
+                    dateAdded: new Date('2024-01-17'),
+                    thumbnail: 'https://via.placeholder.com/60x60/dc2626/ffffff?text=מ'
+                }
+            ],
+            pendingVideos: [],
+            currentCategory: null,
+            currentChannel: null
+        };
+
+        // פונקציות תצוגה
+        function showPage(pageId) {
+            document.querySelectorAll('.container > div').forEach(page => {
+                page.classList.add('hidden');
+            });
+            document.getElementById(pageId).classList.remove('hidden');
+
+            if (pageId === 'homePage') {
+                renderHomePage();
+            } else if (pageId === 'addVideoPage') {
+                renderAddVideoForm();
+            } else if (pageId === 'adminPage') {
+                renderAdminPage();
+            }
+        }
+
+        function renderHomePage() {
+            renderLatestVideos();
+            renderNewChannels();
+            renderCategories();
+        }
+
+        function renderLatestVideos() {
+            const container = document.getElementById('latestVideos');
+            const approvedVideos = data.videos
+                .filter(video => video.status === 'approved')
+                .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded))
+                .slice(0, 6);
+
+            container.innerHTML = approvedVideos.map(video => {
+                const channel = data.channels.find(c => c.id === video.channelId);
+                return `
+                    <div class="video-card">
+                        <div class="profile-image">
+                            <img src="${video.thumbnail}" alt="${video.title}" onerror="this.style.display='none'; this.parentElement.innerHTML='${video.title.charAt(0)}';">
+                        </div>
+                        <h4>${video.title}</h4>
+                        <p><strong>ערוץ:</strong> ${channel ? channel.name : 'לא זמין'}</p>
+                        <p>${video.description || 'אין תיאור'}</p>
+                        <a href="${video.url}" target="_blank" class="video-link">צפה בסרטון</a>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderNewChannels() {
+            const container = document.getElementById('newChannels');
+            const newChannels = data.channels
+                .filter(channel => channel.isNew)
+                .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded))
+                .slice(0, 6);
+
+            container.innerHTML = newChannels.map(channel => {
+                const videosCount = data.videos.filter(v => v.channelId === channel.id && v.status === 'approved').length;
+                return `
+                    <div class="channel-card" onclick="showChannel(${channel.id})">
+                        <div class="profile-image">
+                            <img src="${channel.profileImage}" alt="${channel.name}" onerror="this.style.display='none'; this.parentElement.innerHTML='${channel.name.charAt(0)}';">
+                        </div>
+                        <h3>${channel.name}</h3>
+                        <p class="stats">${videosCount} סרטונים</p>
+                        <p>ערוץ חדש</p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderCategories() {
+            const container = document.getElementById('categoriesContainer');
+            container.innerHTML = data.categories.map(category => {
+                const videosCount = data.videos.filter(v => v.categoryId === category.id && v.status === 'approved').length;
+                const channelsCount = data.channels.filter(c => c.categoryId === category.id).length;
+
+                return `
+                    <div class="category-card" onclick="showCategory(${category.id})">
+                        <div class="profile-image">
+                            ${category.name.charAt(0)}
+                        </div>
+                        <h3>${category.name}</h3>
+                        <p>${category.description}</p>
+                        <p class="stats">${channelsCount} ערוצים • ${videosCount} סרטונים</p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function showCategory(categoryId) {
+            data.currentCategory = categoryId; 
+            const category = data.categories.find(c => c.id === categoryId);
+            document.getElementById('categoryTitle').textContent = category.name;
+
+            const container = document.getElementById('channelsContainer');
+            const channels = data.channels.filter(c => c.categoryId === categoryId);
+
+            container.innerHTML = channels.map(channel => {
+                const videosCount = data.videos.filter(v => v.channelId === channel.id && v.status === 'approved').length;
+                return `
+                    <div class="channel-card" onclick="showChannel(${channel.id})">
+                        <div class="profile-image">
+                            <img src="${channel.profileImage}" alt="${channel.name}" onerror="this.style.display='none'; this.parentElement.innerHTML='${channel.name.charAt(0)}';">
+                        </div>
+                        <h3>${channel.name}</h3>
+                        <p class="stats">${videosCount} סרטונים</p>
+                        ${channel.isNew ? '<p style="color: #dc2626; font-weight: bold;">ערוץ חדש</p>' : ''}
+                    </div>
+                `;
+            }).join('');
+
+            showPage('categoryPage');
+        }
+
+        function showChannel(channelId) {
+            data.currentChannel = channelId;
+            const channel = data.channels.find(c => c.id === channelId);
+            document.getElementById('channelTitle').textContent = channel.name;
+
+            const container = document.getElementById('channelVideos');
+            const videos = data.videos.filter(v => v.channelId === channelId && v.status === 'approved');
+
+            container.innerHTML = videos.map(video => `
+                <div class="video-card">
+                    <div class="profile-image">
+                        <img src="${video.thumbnail}" alt="${video.title}" onerror="this.style.display='none'; this.parentElement.innerHTML='${video.title.charAt(0)}';">
+                    </div>
+                    <h4>${video.title}</h4>
+                    <p>${video.description || 'אין תיאור'}</p>
+                    <a href="${video.url}" target="_blank" class="video-link">צפה בסרטון</a>
+                </div>
+            `).join('');
+
+            showPage('channelPage');
+        }
+
+        function goBackToCategory() {
+            showCategory(data.currentCategory);
+        }
+
+        // טופס הוספת סרטון
+        function renderAddVideoForm() {
+            const categorySelect = document.getElementById('videoCategory');
+            const channelSelect = document.getElementById('videoChannel');
+
+            categorySelect.innerHTML = '<option value="">בחר קטגוריה</option>' +
+                data.categories.map(cat => `<option value="${cat.id}">${cat.name}</option>`).join('');
+
+            categorySelect.addEventListener('change', function () {
+                const selectedCategory = parseInt(this.value);
+                const channels = data.channels.filter(c => c.categoryId === selectedCategory);
+
+                channelSelect.innerHTML = '<option value="">בחר ערוץ</option>' +
+                    channels.map(ch => `<option value="${ch.id}">${ch.name}</option>`).join('') +
+                    '<option value="new_channel">ערוץ חדש</option>';
+            });
+
+            channelSelect.addEventListener('change', function () {
+                const newChannelGroup = document.getElementById('newChannelGroup');
+                if (this.value === 'new_channel') {
+                    newChannelGroup.classList.remove('hidden');
+                } else {
+                    newChannelGroup.classList.add('hidden');
+                }
+            });
+        }
+
+        document.getElementById('addVideoForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const url = document.getElementById('videoUrl').value;
+            const categoryId = parseInt(document.getElementById('videoCategory').value);
+            const channelSelection = document.getElementById('videoChannel').value;
+            const newChannelName = document.getElementById('newChannelName').value;
+
+            let channelId;
+            let isNewChannel = false;
+
+            if (channelSelection === 'new_channel') {
+                if (!newChannelName.trim()) {
+                    alert('נא להזין שם לערוץ החדש');
+                    return;
+                }
+                isNewChannel = true;
+                channelId = 'new_channel';
+            } else {
+                channelId = parseInt(channelSelection);
+            }
+
+            const newVideo = {
+                id: Date.now(),
+                title: 'ממתין לתיאור',
+                url: url,
+                channelId: channelId,
+                categoryId: categoryId,
+                description: '',
+                status: 'pending',
+                dateAdded: new Date(),
+                isNewChannel: isNewChannel,
+                newChannelName: newChannelName,
+                thumbnail: 'https://via.placeholder.com/60x60/dc2626/ffffff?text=?'
+            };
+
+            data.pendingVideos.push(newVideo);
+
+            alert('התוכן נשלח לאישור!');
+            this.reset();
+            document.getElementById('newChannelGroup').classList.add('hidden');
+            showPage('homePage');
+        });
+
+        // ממשק ניהול
+        function showAdminLogin() {
+            const password = prompt('הזן סיסמת מנהל:');
+            if (password === 'tkjbi rhhfni') {
+                showPage('adminPage');
+            } else {
+                alert('סיסמה שגויה!');
+            }
+        }
+
+        function renderAdminPage() {
+            renderPendingVideos();
+            renderAdminCategories();
+            renderAdminChannels();
+            renderAllVideos();
+        }
+
+        function renderPendingVideos() {
+            const container = document.getElementById('pendingVideos');
+
+            if (data.pendingVideos.length === 0) {
+                container.innerHTML = '<p>אין תוכן ממתין לאישור</p>';
+                return;
+            }
+
+            container.innerHTML = data.pendingVideos.map(video => {
+                const category = data.categories.find(c => c.id === video.categoryId);
+                const channelName = video.isNewChannel ? `ערוץ חדש: ${video.newChannelName}` :
+                    data.channels.find(c => c.id === video.channelId)?.name;
+
+                return `
+                    <div class="pending-video">
+                        <h4>תוכן חדש</h4>
+                        <p><strong>קישור:</strong> ${video.url}</p>
+                        <p><strong>קטגוריה:</strong> ${category ? category.name : 'לא ידוע'}</p>
+                        <p><strong>ערוץ:</strong> ${channelName}</p>
+                        ${video.isNewChannel ? '<p style="color: red;"><strong>זהו ערוץ חדש!</strong></p>' : ''}
+                        
+                        <div class="form-group">
+                            <label>תיאור התוכן:</label>
+                            <input type="text" id="desc_${video.id}" placeholder="הוסף תיאור">
+                        </div>
+                        <div class="form-group">
+                            <label>כותרת:</label>
+                            <input type="text" id="title_${video.id}" placeholder="הוסף כותרת">
+                        </div>
+                        <div class="form-group">
+                            <label>שנה קטגוריה:</label>
+                            <select id="cat_${video.id}">
+                                ${data.categories.map(cat =>
+                    `<option value="${cat.id}" ${cat.id === video.categoryId ? 'selected' : ''}>${cat.name}</option>`
+                ).join('')}
+                            </select>
+                        </div>
+                        <div class="video-actions">
+                            <button class="btn btn-success btn-small" onclick="approveVideo(${video.id})">אשר</button>
+                            <button class="btn btn-danger btn-small" onclick="rejectVideo(${video.id})">דחה</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function approveVideo(videoId) {
+            const index = data.pendingVideos.findIndex(v => v.id === videoId);
+            const video = data.pendingVideos[index];
+
+            const title = document.getElementById(`title_${videoId}`).value.trim();
+            const description = document.getElementById(`desc_${videoId}`).value.trim();
+            const newCategoryId = parseInt(document.getElementById(`cat_${videoId}`).value);
+
+            if (!title) {
+                alert('נא להזין כותרת');
+                return;
+            }
+
+            if (video.isNewChannel) {
+                const newChannel = {
+                    id: Date.now(),
+                    name: video.newChannelName,
+                    categoryId: newCategoryId,
+                    profileImage: 'https://via.placeholder.com/60x60/dc2626/ffffff?text=' + video.newChannelName.charAt(0),
+                    isNew: true,
+                    dateAdded: new Date()
+                };
+                data.channels.push(newChannel);
+                video.channelId = newChannel.id;
+            }
+
+            video.title = title;
+            video.description = description;
+            video.categoryId = newCategoryId;
+            video.status = 'approved';
+            video.dateAdded = new Date();
+
+            data.videos.push(video);
+            data.pendingVideos.splice(index, 1);
+
+            renderAdminPage();
+            alert('התוכן אושר בהצלחה!');
+        }
+
+        function rejectVideo(videoId) {
+            const index = data.pendingVideos.findIndex(v => v.id === videoId);
+            data.pendingVideos.splice(index, 1);
+            renderPendingVideos();
+            alert('התוכן נדחה');
+        }
+
+        function renderAdminCategories() {
+            const container = document.getElementById('categoriesList');
+            const selectContainer = document.getElementById('channelCategoryAdmin');
+
+            selectContainer.innerHTML = '<option value="">בחר קטגוריה</option>' +
+                data.categories.map(cat => `<option value="${cat.id}">${cat.name}</option>`).join('');
+
+            container.innerHTML = data.categories.map(category => {
+                const videosCount = data.videos.filter(v => v.categoryId === category.id && v.status === 'approved').length;
+                return `
+                    <div class="video-item">
+                        <div>
+                            <strong>${category.name}</strong> (${videosCount} סרטונים)
+                            <br><small>${category.description}</small>
+                        </div>
+                        <button class="btn btn-danger btn-small" onclick="deleteCategory(${category.id})">מחק</button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addCategory() {
+            const name = document.getElementById('newCategoryName').value.trim();
+            if (!name) {
+                alert('נא להזין שם קטגוריה');
+                return;
+            }
+
+            data.categories.push({
+                id: Date.now(),
+                name: name,
+                description: `קטגוריית ${name}`
+            });
+
+            document.getElementById('newCategoryName').value = '';
+            renderAdminCategories();
+        }
+
+        function deleteCategory(categoryId) {
+            if (!confirm('האם למחוק את הקטגוריה?')) return;
+
+            data.categories = data.categories.filter(c => c.id !== categoryId);
+            data.channels = data.channels.filter(c => c.categoryId !== categoryId);
+            data.videos = data.videos.filter(v => v.categoryId !== categoryId);
+
+            renderAdminCategories();
+            renderAdminChannels();
+            renderAllVideos();
+        }
+
+        function renderAdminChannels() {
+            const container = document.getElementById('channelsList');
+
+            container.innerHTML = data.channels.map(channel => {
+                const category = data.categories.find(c => c.id === channel.categoryId);
+                const videosCount = data.videos.filter(v => v.channelId === channel.id && v.status === 'approved').length;
+
+                return `
+                    <div class="video-item">
+                        <div>
+                            <strong>${channel.name}</strong> (${videosCount} סרטונים)
+                            <br><small>קטגוריה: ${category ? category.name : 'לא ידוע'}</small>
+                        </div>
+                        <div class="video-actions">
+                            <select onchange="moveChannel(${channel.id}, this.value)">
+                                <option value="">העבר לקטגוריה</option>
+                                ${data.categories.map(cat =>
+                    `<option value="${cat.id}" ${cat.id === channel.categoryId ? 'selected' : ''}>${cat.name}</option>`
+                ).join('')}
+                            </select>
+                            <button class="btn btn-danger btn-small" onclick="deleteChannel(${channel.id})">מחק</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addChannel() {
+            const name = document.getElementById('newChannelNameAdmin').value.trim();
+            const categoryId = parseInt(document.getElementById('channelCategoryAdmin').value);
+
+            if (!name || !categoryId) {
+                alert('נא למלא את כל השדות');
+                return;
+            }
+
+            data.channels.push({
+                id: Date.now(),
+                name: name,
+                categoryId: categoryId,
+                profileImage: 'https://via.placeholder.com/60x60/dc2626/ffffff?text=' + name.charAt(0),
+                isNew: true,
+                dateAdded: new Date()
+            });
+
+            document.getElementById('newChannelNameAdmin').value = '';
+            document.getElementById('channelCategoryAdmin').value = '';
+            renderAdminChannels();
+        }
+
+        function moveChannel(channelId, newCategoryId) {
+            if (!newCategoryId) return;
+            const channel = data.channels.find(c => c.id === channelId);
+            if (channel) {
+                channel.categoryId = parseInt(newCategoryId);
+                data.videos.forEach(video => {
+                    if (video.channelId === channelId) {
+                        video.categoryId = parseInt(newCategoryId);
+                    }
+                });
+                renderAdminChannels();
+                renderAllVideos();
+            }
+        }
+
+        function deleteChannel(channelId) {
+            if (!confirm('האם למחוק את הערוץ?')) return;
+
+            data.channels = data.channels.filter(c => c.id !== channelId);
+            data.videos = data.videos.filter(v => v.channelId !== channelId);
+
+            renderAdminChannels();
+            renderAllVideos();
+        }
+
+        function renderAllVideos() {
+            const container = document.getElementById('allVideosList');
+
+            container.innerHTML = data.videos.map(video => {
+                const channel = data.channels.find(c => c.id === video.channelId);
+                const category = data.categories.find(c => c.id === video.categoryId);
+
+                return `
+                    <div class="video-item">
+                        <div>
+                            <strong>${video.title}</strong>
+                            <span class="status-badge ${video.status === 'approved' ? 'status-approved' : 'status-pending'}">
+                                ${video.status === 'approved' ? 'מאושר' : 'ממתין'}
+                            </span>
+                            <br><small>ערוץ: ${channel ? channel.name : 'לא ידוע'} | קטגוריה: ${category ? category.name : 'לא ידוע'}</small>
+                            <br><small>${video.description || 'אין תיאור'}</small>
+                        </div>
+                        <div class="video-actions">
+                            <select onchange="moveVideo(${video.id}, this.value)">
+                                <option value="">העבר לקטגוריה</option>
+                                ${data.categories.map(cat =>
+                    `<option value="${cat.id}" ${cat.id === video.categoryId ? 'selected' : ''}>${cat.name}</option>`
+                ).join('')}
+                            </select>
+                            <a href="${video.url}" target="_blank" class="btn btn-small">צפה</a>
+                            <button class="btn btn-danger btn-small" onclick="deleteVideo(${video.id})">מחק</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function moveVideo(videoId, newCategoryId) {
+            if (!newCategoryId) return;
+            const video = data.videos.find(v => v.id === videoId);
+            if (video) {
+                video.categoryId = parseInt(newCategoryId);
+                renderAllVideos();
+            }
+        }
+
+        function deleteVideo(videoId) {
+            if (!confirm('האם למחוק את הסרטון?')) return;
+            data.videos = data.videos.filter(v => v.id !== videoId);
+            renderAllVideos();
+        }
+
+        // אתחול האתר
+        document.addEventListener('DOMContentLoaded', function () {
+            showPage('homePage');
+        });
+    </script>
+</body>
+
+</html>
